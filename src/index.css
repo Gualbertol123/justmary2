@@ -1,0 +1,139 @@
+/* =========================================================
+   Just Mary — Global Design System
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #F2EDE3;
+  --bg-alt: #EBE4D6;
+  --paper: #FBF8F1;
+  --ink: #1A1612;
+  --ink-soft: #4A413A;
+  --ink-mute: #8A8077;
+  --rule: #D9CFBE;
+  --accent: #5B6B53;
+  --accent-soft: #8FA088;
+
+  --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --max: 1400px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --header-h: 84px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+[data-palette="ink"] {
+  --bg: #14110D; --bg-alt: #1C1813; --paper: #1F1A14;
+  --ink: #F2EDE3; --ink-soft: #C9BFAE; --ink-mute: #807769;
+  --rule: #2E2820; --accent: #C9A86A; --accent-soft: #A48A55;
+}
+
+[data-palette="rosa"] {
+  --bg: #F5EDE6; --bg-alt: #EEE1D5; --paper: #FBF6F0;
+  --ink: #2A1F1A; --ink-soft: #5A4438; --ink-mute: #9A8377;
+  --rule: #E0CFC0; --accent: #B26B5C; --accent-soft: #D29585;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .6s var(--ease), color .6s var(--ease);
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- Type ---------- */
+.display {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-size: clamp(48px, 9vw, 148px);
+  font-style: italic;
+}
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+h1 { font-size: clamp(40px, 6vw, 96px); }
+h2 { font-size: clamp(32px, 4.5vw, 64px); }
+h3 { font-size: clamp(22px, 2.2vw, 32px); }
+p { color: var(--ink-soft); max-width: 62ch; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 500;
+}
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: clamp(60px, 10vh, 140px) 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 16px 28px; border-radius: 999px;
+  border: 1px solid var(--ink);
+  transition: all .35s var(--ease);
+  cursor: pointer; font-weight: 500;
+}
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: transparent; color: var(--ink); }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+  padding-bottom: 4px; border-bottom: 1px solid var(--ink);
+  transition: gap .3s var(--ease);
+}
+.link-arrow:hover { gap: 16px; }
+
+/* ---------- Placeholders ---------- */
+.ph {
+  position: relative; width: 100%; height: 100%;
+  background: var(--bg-alt); overflow: hidden;
+}
+.ph::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(135deg,
+    transparent 0 14px,
+    color-mix(in oklab, var(--ink) 4%, transparent) 14px 15px);
+}
+.ph-fill { position: absolute; inset: 0; }
+.ph-photo-2 { background: radial-gradient(ellipse at 30% 30%, #E8DFCC 0%, #B5A88E 45%, #6B5E4C 100%); }
+.ph-photo-3 { background: linear-gradient(180deg, #D9CFBC 0%, #8E8068 50%, #3F352A 100%); }
+.ph-photo-5 { background: linear-gradient(120deg, #E2D7C2 0%, #B89B7A 50%, #765A3F 100%); }
+.ph-photo-7 { background: linear-gradient(135deg, #DCD2BE 0%, #8B7B62 100%); }
+.ph-photo-8 { background: linear-gradient(180deg, #6B7565 0%, #3E483D 60%, #1F2620 100%); }
+.ph-grain::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMDAnIGhlaWdodD0nMjAwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9JzAuOScgbnVtT2N0YXZlcz0nMicgc2VlZD0nNCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAwICAwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMC40IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMjAwJyBoZWlnaHQ9JzIwMCcgZmlsdGVyPSd1cmwoI24pJyBvcGFjaXR5PScwLjUnLz48L3N2Zz4=");
+  /* No mix-blend-mode: each blend-mode element forces a full-viewport compositor layer */
+  opacity: 0.15; pointer-events: none;
+}
+
+/* ---------- Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .08s; }
+.reveal-delay-2 { transition-delay: .16s; }
+.reveal-delay-3 { transition-delay: .24s; }

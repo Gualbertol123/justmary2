@@ -1,0 +1,12 @@
+.marquee { overflow: hidden; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 28px 0; }
+.marquee-track {
+  display: flex; gap: 80px;
+  font-family: var(--serif); font-style: italic; font-size: clamp(40px, 7vw, 96px);
+  white-space: nowrap;
+  animation: marquee 36s linear infinite;
+  will-change: transform;
+}
+.marquee-track > span { display: inline-flex; align-items: center; gap: 40px; }
+.marquee-track > span > span { display: inline-flex; align-items: center; gap: 16px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; flex-shrink: 0; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

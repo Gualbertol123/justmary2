@@ -1,0 +1,12 @@
+.dest-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 50px; }
+.dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+@media (max-width: 1000px) { .dest-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .dest-grid { grid-template-columns: 1fr; } }
+
+.dest-tile { position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer; display: block; }
+.dest-tile .ph-fill { transition: transform 1.6s var(--ease); }
+.dest-tile:hover .ph-fill { transform: scale(1.06); }
+.dest-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.6) 100%); }
+.dest-tile .meta { position: absolute; left: 18px; right: 18px; bottom: 18px; color: #F4ECD8; z-index: 2; }
+.dest-tile .meta .num { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; opacity: .7; }
+.dest-tile .meta h3 { font-style: italic; font-size: 30px; margin-top: 4px; line-height: 1; }
