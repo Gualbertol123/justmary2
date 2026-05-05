@@ -1,0 +1,20 @@
+.styles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 40px; }
+@media (max-width: 800px) { .styles-grid { grid-template-columns: 1fr; } }
+.style-card { background: var(--bg); padding: 50px 44px; min-height: 360px; display: flex; flex-direction: column; }
+.style-card--wide { grid-column: 1 / -1; }
+.style-card .num { font-family: var(--mono); font-size: 12px; letter-spacing: .15em; color: var(--accent); }
+.style-card h3 { font-style: italic; font-size: clamp(34px, 3.5vw, 48px); line-height: 1; margin: 16px 0 24px; font-family: var(--serif); font-weight: 400; }
+.style-card p { margin-bottom: 18px; font-size: 15px; }
+.style-card .meta { margin-top: auto; padding-top: 30px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.style-card .meta--three { grid-template-columns: repeat(3, 1fr); }
+.style-card .meta .k { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--ink-mute); }
+.style-card .meta .v { font-family: var(--serif); font-size: 18px; margin-top: 6px; }
+
+.legal { padding: 100px 0; background: var(--bg-alt); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-top: 80px; }
+.legal-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; margin-top: 60px; }
+@media (max-width: 800px) { .legal-grid { grid-template-columns: 1fr; gap: 30px; } }
+.legal-grid h3 { font-style: italic; font-size: 36px; line-height: 1; font-family: var(--serif); font-weight: 400; }
+.legal-grid dl { display: grid; grid-template-columns: 200px 1fr; gap: 0; }
+.legal-grid dt { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--ink-mute); padding: 18px 0; border-top: 1px solid var(--rule); }
+.legal-grid dd { padding: 18px 0; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-soft); }
+@media (max-width: 600px) { .legal-grid dl { grid-template-columns: 1fr; } .legal-grid dd { border-top: 0; padding-top: 0; } }

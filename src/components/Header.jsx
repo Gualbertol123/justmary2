@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { langNames, supported } from "../data/translations";
 import "./Header.css";
 
@@ -6,6 +7,7 @@ export default function Header({ lang, setLang, t }) {
   const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -20,20 +22,36 @@ export default function Header({ lang, setLang, t }) {
     return () => document.removeEventListener("click", close);
   }, []);
 
+  useEffect(() => {
+    setMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   const navLinks = [
-    ["nav.home", "#"], ["nav.about", "#"], ["nav.services", "#"],
-    ["nav.destinations", "#"], ["nav.styles", "#"], ["nav.stories", "#"],
-    ["nav.portfolio", "#"], ["nav.visit", "#"],
+    ["nav.home", "/"],
+    ["nav.about", "/about"],
+    ["nav.services", "/services"],
+    ["nav.destinations", "/destinations"],
+    ["nav.styles", "/styles"],
+    ["nav.stories", "/stories"],
+    ["nav.portfolio", "/portfolio"],
+    ["nav.visit", "/visit"],
   ];
 
   return (
     <>
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
         <div className="wrap">
-          <a className="brand" href="#"><span>Just Mary</span><sup>EST. 2009</sup></a>
+          <Link className="brand" to="/"><span>Just Mary</span><sup>EST. 2009</sup></Link>
           <nav className="nav">
-            {navLinks.map(([key, href], i) => (
-              <a key={key} href={href} className={i === 0 ? "active" : ""}>{t(key)}</a>
+            {navLinks.map(([key, to]) => (
+              <Link
+                key={key}
+                to={to}
+                className={location.pathname === to ? "active" : ""}
+              >
+                {t(key)}
+              </Link>
             ))}
           </nav>
           <div className="header-right">
@@ -59,7 +77,7 @@ export default function Header({ lang, setLang, t }) {
                 ))}
               </div>
             </div>
-            <a href="#" className="btn cta-mini">{t("cta.inquire")}</a>
+            <Link to="/contact" className="btn cta-mini">{t("cta.inquire")}</Link>
             <button
               className={`menu-toggle${menuOpen ? " open" : ""}`}
               aria-label="Menu"
@@ -72,8 +90,15 @@ export default function Header({ lang, setLang, t }) {
       </header>
 
       <nav className={`mobile-nav${menuOpen ? " open" : ""}`}>
-        {[...navLinks, ["nav.contact", "#"]].map(([key, href]) => (
-          <a key={key} href={href} onClick={() => setMenuOpen(false)}>{t(key)}</a>
+        {[...navLinks, ["nav.contact", "/contact"]].map(([key, to]) => (
+          <Link
+            key={key}
+            to={to}
+            className={location.pathname === to ? "active" : ""}
+            onClick={() => setMenuOpen(false)}
+          >
+            {t(key)}
+          </Link>
         ))}
       </nav>
     </>

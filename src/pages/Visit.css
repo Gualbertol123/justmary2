@@ -1,0 +1,17 @@
+.visit-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+@media (max-width: 900px) { .visit-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) { .visit-cards { grid-template-columns: 1fr; } }
+.visit-card { padding: 40px 32px; border: 1px solid var(--rule); }
+.visit-icon { font-size: 28px; margin-bottom: 20px; color: var(--accent); }
+.visit-card h4 { font-family: var(--serif); font-style: italic; font-size: 26px; margin-bottom: 14px; font-weight: 400; }
+.visit-card p { font-size: 15px; }
+
+.itinerary { background: var(--bg-alt); padding: clamp(80px, 12vh, 120px) 0; margin-top: 80px; border-top: 1px solid var(--rule); }
+.itin-row { display: grid; grid-template-columns: 140px 1fr 2fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.itin-day { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); }
+.itin-title { font-family: var(--serif); font-style: italic; font-size: 28px; }
+.itin-body { font-size: 15px; color: var(--ink-soft); }
+@media (max-width: 800px) {
+  .itin-row { grid-template-columns: 1fr; gap: 8px; }
+  .itin-title { font-size: 22px; }
+}
